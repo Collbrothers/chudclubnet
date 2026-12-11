@@ -14,3 +14,462 @@
 		}
 	}
 }
+
+
+@custom-variant chud (&:where([data-theme=chud], [data-theme=chud] *));
+
+/* ============================================================
+ * ✨ CHUD SLOP LAYER™
+ * Zero Human Taste Required. Only applies under data-theme=chud.
+ * ============================================================ */
+
+@property --slop-angle {
+	syntax: '<angle>';
+	inherits: false;
+	initial-value: 0deg;
+}
+
+[data-theme='chud'] {
+	--slop-bg: #030712;
+	--slop-surface: rgba(15, 23, 42, 0.68);
+	--slop-border: rgba(255, 255, 255, 0.1);
+	--slop-text: #f8fafc;
+	--slop-muted: #94a3b8;
+	--slop-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #06b6d4 100%);
+	--slop-gradient-hot: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+	--slop-rainbow: linear-gradient(
+		90deg,
+		#f43f5e,
+		#f59e0b,
+		#10b981,
+		#06b6d4,
+		#3b82f6,
+		#8b5cf6,
+		#ec4899,
+		#f43f5e
+	);
+	--slop-glow: 0 0 22px rgba(168, 85, 247, 0.55);
+	--slop-blur: 16px;
+	scroll-behavior: smooth;
+	scrollbar-color: #a855f7 var(--slop-bg);
+}
+
+[data-theme='chud'] ::selection {
+	background: #a855f7;
+	color: white;
+}
+
+/* ---------- body: grid + floating orbs ---------- */
+[data-theme='chud'] body {
+	position: relative;
+	font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+	color: var(--slop-text);
+	background-color: var(--slop-bg);
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+	background-size: 48px 48px;
+	height: auto;
+	min-height: 100vh;
+	overflow-x: hidden;
+}
+
+[data-theme='chud'] body::before,
+[data-theme='chud'] body::after {
+	content: '';
+	position: fixed;
+	z-index: -1;
+	width: 520px;
+	height: 520px;
+	border-radius: 50%;
+	filter: blur(110px);
+	opacity: 0.45;
+	pointer-events: none;
+	animation: slop-float-orb 18s ease-in-out infinite alternate;
+}
+[data-theme='chud'] body::before {
+	top: -120px;
+	left: -160px;
+	background: radial-gradient(circle, #a855f7, transparent 70%);
+}
+[data-theme='chud'] body::after {
+	bottom: -160px;
+	right: -160px;
+	background: radial-gradient(circle, #06b6d4, transparent 70%);
+	animation-delay: -9s;
+}
+
+/* ---------- headings ---------- */
+[data-theme='chud'] h1,
+[data-theme='chud'] h2 {
+	background: var(--slop-gradient);
+	background-size: 200% 200%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	animation: slop-gradient-shift 6s ease infinite;
+	letter-spacing: -0.04em;
+	text-transform: none;
+	filter: drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
+}
+
+[data-theme='chud'] h1 {
+	font-weight: 900;
+}
+[data-theme='chud'] h1::before {
+	content: '✨ ';
+	-webkit-text-fill-color: initial;
+}
+
+[data-theme='chud'] h2 {
+	font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+	font-style: italic;
+	font-weight: 400;
+	background-image: var(--slop-gradient-hot);
+}
+[data-theme='chud'] #guidelines h2::before {
+	content: '🚀 ';
+	font-style: normal;
+	-webkit-text-fill-color: initial;
+}
+[data-theme='chud'] #our-members h2::before {
+	content: '🤝 ';
+	font-style: normal;
+	-webkit-text-fill-color: initial;
+}
+[data-theme='chud'] #our-members h2::after {
+	content: ' (and growing 📈)';
+	font-size: 0.4em;
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-style: normal;
+	-webkit-text-fill-color: var(--slop-muted);
+}
+
+/* ---------- hero subtitle: status pill ---------- */
+[data-theme='chud'] .text-olive-600 {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: fit-content;
+	padding: 0.4rem 1rem;
+	border: 1px solid var(--slop-border);
+	border-radius: 9999px;
+	background: var(--slop-surface);
+	backdrop-filter: blur(var(--slop-blur));
+	color: var(--slop-muted);
+	font-size: 0.875rem;
+}
+[data-theme='chud'] .text-olive-600::before {
+	content: '';
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #10b981;
+	box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+	animation: slop-ping 1.6s infinite;
+}
+
+/* ---------- buttons ---------- */
+[data-theme='chud'] a.bg-orange-500,
+[data-theme='chud'] button.bg-orange-500 {
+	position: relative;
+	border-radius: 0.875rem;
+	background: var(--slop-rainbow);
+	background-size: 300% 100%;
+	color: white;
+	font-weight: 700;
+	box-shadow:
+		var(--slop-glow),
+		inset 0 1px 0 rgba(255, 255, 255, 0.3);
+	animation: slop-gradient-shift 4s linear infinite;
+	transition:
+		transform 0.2s,
+		box-shadow 0.2s;
+}
+[data-theme='chud'] a.bg-orange-500::before,
+[data-theme='chud'] button.bg-orange-500::before {
+	content: '⚡ ';
+}
+[data-theme='chud'] a.bg-orange-500::after {
+	content: ' →';
+}
+[data-theme='chud'] a.bg-orange-500:hover,
+[data-theme='chud'] button.bg-orange-500:hover {
+	transform: translateY(-2px) scale(1.04);
+	box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+}
+
+[data-theme='chud'] a.ring-orange-500 {
+	--tw-ring-color: rgba(255, 255, 255, 0.15);
+	border-radius: 0.875rem;
+	background: rgba(255, 255, 255, 0.05);
+	backdrop-filter: blur(var(--slop-blur));
+	transition: all 0.2s;
+}
+[data-theme='chud'] a.ring-orange-500::before {
+	content: '📖 ';
+}
+[data-theme='chud'] a.ring-orange-500:hover {
+	--tw-ring-color: #a855f7;
+	background: rgba(168, 85, 247, 0.15);
+	box-shadow: var(--slop-glow);
+}
+
+[data-theme='chud'] a.text-orange-400 {
+	background: var(--slop-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+	text-decoration-line: underline;
+	text-decoration-style: wavy;
+	text-decoration-color: #ec4899;
+	text-underline-offset: 6px;
+}
+[data-theme='chud'] a.text-orange-400:hover {
+	filter: brightness(1.3);
+}
+
+/* ---------- quote carousel: glass testimonial ---------- */
+[data-theme='chud'] [aria-label='Quote carousel'] {
+	position: relative;
+	border: 1px solid var(--slop-border);
+	border-radius: 1.75rem;
+	background: var(--slop-surface);
+	backdrop-filter: blur(var(--slop-blur));
+	box-shadow: 0 20px 60px -20px rgba(99, 102, 241, 0.5);
+}
+[data-theme='chud'] [aria-label='Quote carousel']::before {
+	content: '★★★★★ Trusted by 10,000+ chuds';
+	display: block;
+	margin-bottom: 1rem;
+	color: #f59e0b;
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 0.75rem;
+	letter-spacing: 0.1em;
+}
+[data-theme='chud'] blockquote p {
+	font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+	font-size: 1.75rem;
+}
+[data-theme='chud'] blockquote cite::after {
+	content: ' · ✓ Verified Chud';
+	color: #10b981;
+}
+[data-theme='chud'] [aria-label='Quote carousel'] button.bg-white\/70 {
+	width: 1.5rem;
+	background: var(--slop-gradient);
+	box-shadow: var(--slop-glow);
+}
+
+/* ---------- guidelines: bento-ish glass cards ---------- */
+[data-theme='chud'] #guidelines ul {
+	gap: 1rem;
+}
+[data-theme='chud'] #guidelines li {
+	align-items: center;
+	padding: 1.5rem;
+	border: 1px solid var(--slop-border);
+	border-left: 4px solid #a855f7;
+	border-radius: 1.25rem;
+	background: var(--slop-surface);
+	backdrop-filter: blur(var(--slop-blur));
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s,
+		border-color 0.25s;
+}
+[data-theme='chud'] #guidelines li:nth-child(3n + 2) {
+	border-left-color: #06b6d4;
+}
+[data-theme='chud'] #guidelines li:nth-child(3n) {
+	border-left-color: #ec4899;
+}
+[data-theme='chud'] #guidelines li:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.4), 0 20px 40px -10px rgba(168, 85, 247, 0.45);
+}
+[data-theme='chud'] #guidelines li > span {
+	display: grid;
+	place-items: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 0.85rem;
+	background: var(--slop-gradient);
+	color: white;
+	font-size: 1.5rem;
+	box-shadow: var(--slop-glow);
+}
+[data-theme='chud'] #guidelines li .font-semibold {
+	background: var(--slop-gradient);
+	-webkit-background-clip: text;
+	background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
+[data-theme='chud'] #guidelines li .font-semibold::before {
+	-webkit-text-fill-color: initial;
+}
+[data-theme='chud'] #guidelines li:nth-child(1) .font-semibold::before { content: '🧠 '; }
+[data-theme='chud'] #guidelines li:nth-child(2) .font-semibold::before { content: '💅 '; }
+[data-theme='chud'] #guidelines li:nth-child(3) .font-semibold::before { content: '👺 '; }
+[data-theme='chud'] #guidelines li:nth-child(4) .font-semibold::before { content: '📚 '; }
+[data-theme='chud'] #guidelines li:nth-child(5) .font-semibold::before { content: '🧪 '; }
+[data-theme='chud'] #guidelines li:nth-child(6) .font-semibold::before { content: '🔍 '; }
+[data-theme='chud'] #guidelines li:nth-child(7) .font-semibold::before { content: '🛡️ '; }
+[data-theme='chud'] #guidelines li:nth-child(8) .font-semibold::before { content: '🌱 '; }
+[data-theme='chud'] #guidelines li:nth-child(9) .font-semibold::before { content: '🏆 '; }
+[data-theme='chud'] #guidelines li:nth-child(9)::after {
+	content: 'MOST POPULAR';
+	margin-left: auto;
+	flex-shrink: 0;
+	padding: 0.25rem 0.75rem;
+	border-radius: 9999px;
+	background: var(--slop-gradient-hot);
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	box-shadow: var(--slop-glow);
+}
+
+/* ---------- member cards: rotating conic border ---------- */
+[data-theme='chud'] #our-members a,
+[data-theme='chud'] .bg-neutral-900 {
+	position: relative;
+	border: 1px solid transparent;
+	border-radius: 1.25rem;
+	background:
+		linear-gradient(rgba(11, 17, 32, 0.9), rgba(11, 17, 32, 0.9)) padding-box,
+		conic-gradient(
+				from var(--slop-angle),
+				transparent 0deg,
+				#a855f7 60deg,
+				#06b6d4 120deg,
+				transparent 180deg
+			)
+			border-box;
+	backdrop-filter: blur(var(--slop-blur));
+	animation: slop-rotate-beam 4s linear infinite;
+	transition:
+		transform 0.25s,
+		box-shadow 0.25s;
+}
+[data-theme='chud'] #our-members a:hover {
+	transform: translateY(-6px) rotate(-1deg);
+	box-shadow: 0 20px 50px -10px rgba(168, 85, 247, 0.6);
+}
+[data-theme='chud'] #our-members a::before {
+	content: '✓ VERIFIED';
+	position: absolute;
+	top: 0.6rem;
+	right: 0.6rem;
+	padding: 0.1rem 0.5rem;
+	border-radius: 9999px;
+	background: rgba(16, 185, 129, 0.15);
+	border: 1px solid rgba(16, 185, 129, 0.4);
+	color: #10b981;
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 0.6rem;
+	font-weight: 700;
+}
+[data-theme='chud'] #our-members img,
+[data-theme='chud'] main img.rounded-full {
+	border: 3px solid transparent;
+	background: var(--slop-gradient) border-box;
+	box-shadow: var(--slop-glow);
+}
+[data-theme='chud'] #our-members a:hover img {
+	animation: slop-hue-spin 2s linear infinite;
+}
+[data-theme='chud'] #our-members .text-neutral-600 {
+	color: var(--slop-muted);
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 0.7rem;
+}
+[data-theme='chud'] #our-members .text-neutral-600::before {
+	content: '🔥 ';
+}
+
+/* ---------- footer ---------- */
+[data-theme='chud'] footer {
+	color: var(--slop-muted);
+	font-size: 0.875rem;
+}
+[data-theme='chud'] footer::before {
+	content: '';
+	display: block;
+	height: 1px;
+	margin-bottom: 1.5rem;
+	background: var(--slop-rainbow);
+	opacity: 0.5;
+}
+[data-theme='chud'] footer::after {
+	content: '✨ Powered by vibes · 99.99% uptime (or something) · SOC2 Type ∞';
+	display: block;
+	margin-top: 0.5rem;
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	font-size: 0.7rem;
+	opacity: 0.6;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes slop-float-orb {
+	0% {
+		transform: translate(0, 0) scale(1);
+	}
+	100% {
+		transform: translate(120px, 80px) scale(1.2);
+	}
+}
+@keyframes slop-gradient-shift {
+	0% {
+		background-position: 0% 50%;
+	}
+	50% {
+		background-position: 100% 50%;
+	}
+	100% {
+		background-position: 0% 50%;
+	}
+}
+@keyframes slop-rotate-beam {
+	to {
+		--slop-angle: 360deg;
+	}
+}
+@keyframes slop-ping {
+	0% {
+		box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+	}
+	100% {
+		box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+	}
+}
+@keyframes slop-hue-spin {
+	to {
+		filter: hue-rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-theme='chud'] *,
+	[data-theme='chud'] *::before,
+	[data-theme='chud'] *::after,
+	[data-theme='chud'] body::before,
+	[data-theme='chud'] body::after {
+		animation: none !important;
+	}
+}
+
+/* ---------- theme toggle ---------- */
+[data-theme='chud'] .theme-toggle {
+	--tw-ring-color: rgba(255, 255, 255, 0.15);
+	border-radius: 9999px;
+	background: var(--slop-surface);
+	backdrop-filter: blur(var(--slop-blur));
+	color: var(--slop-text);
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+[data-theme='chud'] .theme-toggle:hover {
+	--tw-ring-color: #a855f7;
+	box-shadow: var(--slop-glow);
+}

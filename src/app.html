@@ -15,10 +15,21 @@
 		/>
 		<meta property="og:type" content="website" />
 		<script defer src="https://umami.aronkyleback.com/script.js" data-website-id="0692882c-27da-48b7-aa07-5c281c30150b"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;700&display=swap"
+		/>
+		<script>
+			try {
+				if (localStorage.getItem("theme") === "chud") document.documentElement.dataset.theme = "chud";
+			} catch {}
+		</script>
 		%sveltekit.head%
 		<title>ChudClub</title>
 	</head>
-	<body data-sveltekit-preload-data="hover" class="flex h-screen flex-col bg-neutral-950">
+	<body data-sveltekit-preload-data="hover" class="flex h-screen flex-col bg-neutral-950 chud:bg-gradient-to-r from-violet-600 to-indigo-600">
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
 </html>
